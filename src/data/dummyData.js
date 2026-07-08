@@ -1,0 +1,531 @@
+export const MENU_CATEGORIES = [
+  "Breakfast",
+  "Lunch",
+  "Dinner",
+  "Snacks",
+  "Beverages",
+  "Desserts",
+];
+
+export const ORDER_STATUSES = [
+  "placed",
+  "accepted",
+  "preparing",
+  "ready",
+  "delivered",
+  "paid",
+];
+
+export const HOTEL = {
+  hotelId: "HTL-928374",
+  hotelName: "The Green Leaf Hotel",
+  ownerName: "Aarav Mehta",
+  logo: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&q=80",
+  theme: { primary: "#00ff66", accent: "#05100a" },
+  address: "42 MG Road, Bengaluru, Karnataka 560001",
+  phone: "+91 98765 43210",
+  email: "contact@greenleaf.com",
+  gst: "29ABCDE1234F1Z5",
+  bankDetails: { account: "****4521", ifsc: "HDFC0001234", name: "Green Leaf Pvt Ltd" },
+  upi: "greenleaf@upi",
+  hotelType: "hotel_restaurant",
+  rooms: 24,
+  tables: 12,
+  occupiedTables: [1, 3, 5, 7, 9],
+  occupiedRooms: [101, 102, 205, 208, 312],
+  verificationStatus: "VERIFIED",
+  subscriptionStatus: "ACTIVE",
+  subscriptionPlan: "Pro",
+  menuVersion: 1,
+  createdAt: Date.now() - 1000 * 60 * 60 * 24 * 90,
+};
+
+export const PENDING_HOTEL = {
+  hotelId: "HTL-441209",
+  hotelName: "Sunrise Bistro",
+  ownerName: "Kavya Nair",
+  logo: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=200&q=80",
+  theme: { primary: "#00ff66", accent: "#05100a" },
+  address: "18 Park Street, Kolkata",
+  phone: "+91 99887 76655",
+  email: "hello@sunrisebistro.in",
+  gst: "19XYZAB5678C1D2",
+  bankDetails: { account: "****8890", ifsc: "ICIC0004567", name: "Sunrise Bistro LLP" },
+  upi: "sunrise@upi",
+  hotelType: "restaurant_only",
+  rooms: 0,
+  tables: 8,
+  occupiedTables: [],
+  occupiedRooms: [],
+  verificationStatus: "UNVERIFIED",
+  subscriptionStatus: "PENDING",
+  subscriptionPlan: "Starter",
+  menuVersion: 1,
+  createdAt: Date.now() - 1000 * 60 * 60 * 6,
+};
+
+export const ALL_HOTELS = [HOTEL, PENDING_HOTEL];
+
+export const PLATFORM_STATS = {
+  totalHotels: 48,
+  activeHotels: 41,
+  pendingVerification: 3,
+  totalOrders: 12840,
+  totalRevenue: 2845000,
+  totalUsers: 3200,
+  totalStaff: 890,
+  subscriptionRevenue: 485000,
+};
+
+export const DEMO_ACCOUNTS = {
+  super_admin: {
+    email: "admin@tablixy.com",
+    password: "demo123",
+    uid: "adm-001",
+    role: "super_admin",
+    name: "Platform Admin",
+  },
+  owner: {
+    email: "owner@tablixy.com",
+    password: "demo123",
+    uid: "own-001",
+    role: "owner",
+    name: "Aarav Mehta",
+    hotelId: HOTEL.hotelId,
+  },
+  owner_pending: {
+    email: "pending@tablixy.com",
+    password: "demo123",
+    uid: "own-002",
+    role: "owner",
+    name: "Kavya Nair",
+    hotelId: PENDING_HOTEL.hotelId,
+  },
+  manager: {
+    email: "manager@tablixy.com",
+    password: "demo123",
+    uid: "mgr-001",
+    role: "manager",
+    name: "Rahul Verma",
+    hotelId: HOTEL.hotelId,
+  },
+  manager_pending: {
+    email: "pending-mgr@tablixy.com",
+    password: "demo123",
+    uid: "mgr-002",
+    role: "manager",
+    name: "Kavya Nair",
+    hotelId: PENDING_HOTEL.hotelId,
+  },
+  service_staff: {
+    email: "staff@tablixy.com",
+    password: "demo123",
+    uid: "stf-001",
+    role: "service_staff",
+    name: "Priya Sharma",
+    hotelId: HOTEL.hotelId,
+    staffRole: "waiter",
+    verified: true,
+  },
+  kitchen_staff: {
+    email: "kitchen@tablixy.com",
+    password: "demo123",
+    uid: "kit-001",
+    role: "kitchen_staff",
+    name: "Rohan Das",
+    hotelId: HOTEL.hotelId,
+    staffRole: "kitchen",
+    verified: true,
+  },
+  guest: {
+    email: "guest@tablixy.com",
+    password: "demo123",
+    uid: "gst-001",
+    role: "guest",
+    name: "Demo Guest",
+  },
+};
+
+export const ROOMS = [
+  { id: "r101", hotelId: "HTL-928374", number: 101, type: "Deluxe", floor: 1, status: "occupied", rate: 4500, qrToken: "tok_HTL-928374_R101" },
+  { id: "r102", hotelId: "HTL-928374", number: 102, type: "Deluxe", floor: 1, status: "occupied", rate: 4500, qrToken: "tok_HTL-928374_R102" },
+  { id: "r103", hotelId: "HTL-928374", number: 103, type: "Standard", floor: 1, status: "vacant", rate: 3200, qrToken: "tok_HTL-928374_R103" },
+  { id: "r201", hotelId: "HTL-928374", number: 201, type: "Suite", floor: 2, status: "vacant", rate: 7800, qrToken: "tok_HTL-928374_R201" },
+  { id: "r205", hotelId: "HTL-928374", number: 205, type: "Deluxe", floor: 2, status: "occupied", rate: 4500, qrToken: "tok_HTL-928374_R205" },
+  { id: "r208", hotelId: "HTL-928374", number: 208, type: "Standard", floor: 2, status: "occupied", rate: 3200, qrToken: "tok_HTL-928374_R208" },
+  { id: "r312", hotelId: "HTL-928374", number: 312, type: "Suite", floor: 3, status: "occupied", rate: 7800, qrToken: "tok_HTL-928374_R312" },
+  { id: "r315", hotelId: "HTL-928374", number: 315, type: "Standard", floor: 3, status: "vacant", rate: 3200, qrToken: "tok_HTL-928374_R315" },
+];
+
+export const TABLES = Array.from({ length: HOTEL.tables }, (_, i) => ({
+  id: `t${i + 1}`,
+  hotelId: HOTEL.hotelId,
+  number: i + 1,
+  capacity: i % 3 === 0 ? 6 : 4,
+  status: HOTEL.occupiedTables.includes(i + 1) ? "occupied" : "vacant",
+  section: i < 6 ? "Indoor" : "Garden",
+  qrToken: `tok_${HOTEL.hotelId}_T${i + 1}`,
+  isDeleted: false,
+}));
+
+export const PENDING_TABLES = Array.from({ length: PENDING_HOTEL.tables }, (_, i) => ({
+  id: `pt${i + 1}`,
+  hotelId: PENDING_HOTEL.hotelId,
+  number: i + 1,
+  capacity: 4,
+  status: "vacant",
+  section: "Main Hall",
+  qrToken: `tok_${PENDING_HOTEL.hotelId}_T${i + 1}`,
+  isDeleted: false,
+}));
+
+export const ALL_INITIAL_TABLES = [...TABLES, ...PENDING_TABLES];
+
+export const SERVICE_REQUEST_TYPES = [
+  { key: "waiter", label: "Call Waiter", icon: "🛎️" },
+  { key: "water", label: "Water", icon: "💧" },
+  { key: "bill", label: "Request Bill", icon: "🧾" },
+  { key: "cleaning", label: "Cleaning", icon: "🧹" },
+];
+
+/** In-room guest services (QR scan — not booking) */
+export const ROOM_SERVICE_TYPES = [
+  { key: "cleaning", label: "Room Cleaning", icon: "🧹", desc: "Request housekeeping" },
+  { key: "order_food", label: "Order Food", icon: "🍽️", desc: "Browse menu — deliver to room", action: "menu" },
+  { key: "supplies", label: "Need Supplies", icon: "🧴", desc: "Towels, toiletries & more", action: "supplies" },
+  { key: "maintenance", label: "Maintenance", icon: "🔧", desc: "AC, TV, plumbing issues" },
+  { key: "laundry", label: "Laundry Pickup", icon: "👕", desc: "Schedule laundry collection" },
+  { key: "extra_bedding", label: "Extra Bedding", icon: "🛏️", desc: "Pillows, blankets, linens" },
+  { key: "minibar", label: "Minibar Refill", icon: "🥤", desc: "Snacks & beverages refill" },
+  { key: "wake_up", label: "Wake-up Call", icon: "⏰", desc: "Set a morning call" },
+];
+
+export const ROOM_SUPPLY_TYPES = [
+  { key: "towels", label: "Fresh Towels", icon: "🛁" },
+  { key: "toiletries", label: "Toiletries", icon: "🧴" },
+  { key: "pillows", label: "Extra Pillows", icon: "🛏️" },
+  { key: "blanket", label: "Blanket", icon: "🧣" },
+  { key: "water_bottles", label: "Water Bottles", icon: "💧" },
+  { key: "tissues", label: "Tissues / Toilet Paper", icon: "🧻" },
+  { key: "iron", label: "Iron & Board", icon: "👔" },
+  { key: "adapter", label: "Power Adapter", icon: "🔌" },
+];
+
+export const getServiceTypeLabel = (type) => {
+  const all = [...SERVICE_REQUEST_TYPES, ...ROOM_SERVICE_TYPES, ...ROOM_SUPPLY_TYPES];
+  return all.find((t) => t.key === type)?.label || type?.replace(/_/g, " ");
+};
+
+export const MENU_ITEMS = [
+  {
+    id: "m1",
+    name: "Masala Dosa",
+    category: "Breakfast",
+    diet: "veg",
+    description: "Crispy rice crepe with spiced potato filling, served with sambar and chutney.",
+    price: 149,
+    prepTime: 12,
+    available: true,
+    image: "https://images.unsplash.com/photo-1630383248828-1278ae134fc4?w=600&q=80",
+    ingredients: ["Rice batter", "Potato", "Mustard seeds", "Curry leaves"],
+    nutrition: { calories: 320, protein: 8, fat: 12, carbs: 48 },
+  },
+  {
+    id: "m2",
+    name: "English Breakfast Platter",
+    category: "Breakfast",
+    diet: "non veg",
+    description: "Eggs, baked beans, grilled tomato, toast, and chicken sausage.",
+    price: 349,
+    prepTime: 18,
+    available: true,
+    image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=80",
+    ingredients: ["Eggs", "Sausage", "Beans", "Toast", "Tomato"],
+    nutrition: { calories: 580, protein: 28, fat: 32, carbs: 42 },
+  },
+  {
+    id: "m3",
+    name: "Paneer Tikka Masala",
+    category: "Lunch",
+    diet: "veg",
+    description: "Char-grilled cottage cheese in rich tomato-cream gravy.",
+    price: 299,
+    prepTime: 22,
+    available: true,
+    image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&q=80",
+    ingredients: ["Paneer", "Tomato", "Cream", "Spices"],
+    nutrition: { calories: 420, protein: 18, fat: 24, carbs: 28 },
+  },
+  {
+    id: "m4",
+    name: "Grilled Fish Platter",
+    category: "Lunch",
+    diet: "non veg",
+    description: "Fresh catch of the day with lemon butter and seasonal vegetables.",
+    price: 449,
+    prepTime: 25,
+    available: true,
+    image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80",
+    ingredients: ["Fish", "Lemon", "Butter", "Herbs"],
+    nutrition: { calories: 380, protein: 42, fat: 16, carbs: 12 },
+  },
+  {
+    id: "m5",
+    name: "Classic Cheeseburger",
+    category: "Dinner",
+    diet: "non veg",
+    description: "Prime beef patty, cheddar, lettuce, tomato, and house sauce.",
+    price: 329,
+    prepTime: 15,
+    available: true,
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80",
+    ingredients: ["Beef", "Cheddar", "Bun", "Lettuce", "Tomato"],
+    nutrition: { calories: 650, protein: 32, fat: 38, carbs: 45 },
+  },
+  {
+    id: "m6",
+    name: "Crispy Chicken Wings",
+    category: "Snacks",
+    diet: "non veg",
+    description: "Spicy buffalo wings with blue cheese dip.",
+    price: 279,
+    prepTime: 14,
+    available: true,
+    image: "https://images.unsplash.com/photo-1527477396000-e2717f6f6573?w=600&q=80",
+    ingredients: ["Chicken", "Buffalo sauce", "Flour"],
+    nutrition: { calories: 480, protein: 28, fat: 30, carbs: 18 },
+  },
+  {
+    id: "m7",
+    name: "Mango Smoothie",
+    category: "Beverages",
+    diet: "veg",
+    description: "Fresh Alphonso mango blended with yogurt and honey.",
+    price: 149,
+    prepTime: 5,
+    available: true,
+    image: "https://images.unsplash.com/photo-1525385133512-2f3bdd039054?w=600&q=80",
+    ingredients: ["Mango", "Yogurt", "Honey"],
+    nutrition: { calories: 220, protein: 4, fat: 3, carbs: 48 },
+  },
+  {
+    id: "m8",
+    name: "Iced Cold Brew",
+    category: "Beverages",
+    diet: "veg",
+    description: "Slow-steeped cold brew over ice.",
+    price: 129,
+    prepTime: 3,
+    available: true,
+    image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80",
+    ingredients: ["Coffee", "Ice"],
+    nutrition: { calories: 15, protein: 0, fat: 0, carbs: 2 },
+  },
+  {
+    id: "m9",
+    name: "Chocolate Lava Cake",
+    category: "Desserts",
+    diet: "veg",
+    description: "Warm chocolate cake with molten center and vanilla ice cream.",
+    price: 199,
+    prepTime: 12,
+    available: true,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&q=80",
+    ingredients: ["Chocolate", "Flour", "Butter", "Eggs"],
+    nutrition: { calories: 420, protein: 6, fat: 22, carbs: 52 },
+  },
+  {
+    id: "m10",
+    name: "Garden Fresh Salad",
+    category: "Snacks",
+    diet: "veg",
+    description: "Mixed greens, cherry tomatoes, cucumber, and balsamic dressing.",
+    price: 179,
+    prepTime: 8,
+    available: false,
+    image: "https://images.unsplash.com/photo-1512621776951-a57141bb2c95?w=600&q=80",
+    ingredients: ["Lettuce", "Tomato", "Cucumber", "Balsamic"],
+    nutrition: { calories: 120, protein: 4, fat: 6, carbs: 14 },
+  },
+];
+
+export const INITIAL_ORDERS = [
+  {
+    id: "ORD-78453",
+    orderNumber: "ORD-78453",
+    hotelId: HOTEL.hotelId,
+    tableNo: 3,
+    tableNumber: 3,
+    items: [
+      { id: "m5", name: "Classic Cheeseburger", price: 329, qty: 2 },
+      { id: "m7", name: "Mango Smoothie", price: 149, qty: 2 },
+    ],
+    subtotal: 956,
+    tax: 48,
+    totalAmount: 1004,
+    paymentMethod: "UPI",
+    paymentStatus: "paid",
+    status: "preparing",
+    createdAt: Date.now() - 1000 * 60 * 12,
+  },
+  {
+    id: "ORD-78454",
+    orderNumber: "ORD-78454",
+    hotelId: HOTEL.hotelId,
+    tableNo: 7,
+    tableNumber: 7,
+    items: [
+      { id: "m3", name: "Paneer Tikka Masala", price: 299, qty: 1 },
+      { id: "m9", name: "Chocolate Lava Cake", price: 199, qty: 1 },
+    ],
+    subtotal: 498,
+    tax: 25,
+    totalAmount: 523,
+    paymentMethod: null,
+    paymentStatus: "pending",
+    status: "placed",
+    createdAt: Date.now() - 1000 * 60 * 5,
+  },
+  {
+    id: "ORD-78455",
+    orderNumber: "ORD-78455",
+    hotelId: HOTEL.hotelId,
+    tableNo: 1,
+    tableNumber: 1,
+    items: [
+      { id: "m6", name: "Crispy Chicken Wings", price: 279, qty: 1 },
+      { id: "m8", name: "Iced Cold Brew", price: 129, qty: 1 },
+    ],
+    subtotal: 408,
+    tax: 20,
+    totalAmount: 428,
+    paymentMethod: "CARD",
+    paymentStatus: "paid",
+    status: "ready",
+    createdAt: Date.now() - 1000 * 60 * 25,
+  },
+  {
+    id: "ORD-78456",
+    orderNumber: "ORD-78456",
+    hotelId: HOTEL.hotelId,
+    tableNo: 5,
+    tableNumber: 5,
+    items: [
+      { id: "m1", name: "Masala Dosa", price: 149, qty: 2 },
+      { id: "m7", name: "Mango Smoothie", price: 149, qty: 1 },
+    ],
+    subtotal: 447,
+    tax: 22,
+    totalAmount: 469,
+    paymentMethod: null,
+    paymentStatus: "pending",
+    status: "accepted",
+    createdAt: Date.now() - 1000 * 60 * 2,
+  },
+];
+
+export const INITIAL_STAFF = [
+  {
+    id: "stf-001",
+    name: "Priya Sharma",
+    hotelId: HOTEL.hotelId,
+    role: "waiter",
+    verified: true,
+    present: true,
+    daysWorked: 18,
+    leavesTaken: 2,
+  },
+  {
+    id: "stf-002",
+    name: "Rohan Das",
+    hotelId: HOTEL.hotelId,
+    role: "kitchen",
+    verified: true,
+    present: true,
+    daysWorked: 22,
+    leavesTaken: 0,
+  },
+  {
+    id: "stf-003",
+    name: "Meera Iyer",
+    hotelId: HOTEL.hotelId,
+    role: "waiter",
+    verified: false,
+    present: false,
+    daysWorked: 4,
+    leavesTaken: 1,
+  },
+];
+
+export const INITIAL_FEEDBACK = [
+  {
+    id: "fb1",
+    hotelId: HOTEL.hotelId,
+    tableNo: 3,
+    orderId: "ORD-78453",
+    rating: 5,
+    foodQuality: 5,
+    service: 4,
+    cleanliness: 5,
+    overall: 5,
+    comment: "Excellent food and fast service!",
+    createdAt: Date.now() - 1000 * 60 * 60 * 2,
+  },
+  {
+    id: "fb2",
+    hotelId: HOTEL.hotelId,
+    tableNo: 1,
+    orderId: "ORD-78455",
+    rating: 4,
+    foodQuality: 4,
+    service: 4,
+    cleanliness: 4,
+    overall: 4,
+    comment: "Wings were amazing.",
+    createdAt: Date.now() - 1000 * 60 * 60 * 5,
+  },
+];
+
+export const DAILY_SUMMARY = {
+  ordersToday: 38,
+  revenueToday: 28450,
+  activeTables: 5,
+  feedbackScore: 4.6,
+  topSellingItem: "Masala Dosa",
+  qrScansToday: 124,
+};
+
+export const OWNER_STATS = {
+  todaySales: DAILY_SUMMARY.revenueToday,
+  weeklySales: 168200,
+  monthlySales: 642000,
+  totalOrders: DAILY_SUMMARY.ordersToday,
+  activeTables: DAILY_SUMMARY.activeTables,
+  occupiedRooms: 5,
+  vacantRooms: 19,
+  staffCount: 3,
+  avgRating: DAILY_SUMMARY.feedbackScore,
+  pendingOrders: 2,
+  paidOrders: 2,
+  unpaidOrders: 2,
+};
+
+export const MANAGER_STATS = {
+  todayOrders: 38,
+  activeTables: 5,
+  pendingOrders: 2,
+  staffPresent: 2,
+  verificationStatus: "VERIFIED",
+  subscriptionStatus: "ACTIVE",
+};
+
+export const SUPPORT_TICKETS = [
+  { id: "TKT-101", hotel: "Ocean View Resort", subject: "QR not scanning", status: "open", priority: "high" },
+  { id: "TKT-102", hotel: "Spice Route", subject: "Payment issue", status: "in_progress", priority: "medium" },
+  { id: "TKT-103", hotel: "Sunrise Bistro", subject: "Verification delay", status: "open", priority: "low" },
+];
+
+export const generateOrderNumber = () =>
+  "ORD-" + Math.floor(10000 + Math.random() * 90000);
+
+export const calcTax = (subtotal) => Math.round(subtotal * 0.05);

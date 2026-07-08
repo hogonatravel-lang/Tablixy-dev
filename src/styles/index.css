@@ -1,0 +1,45 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Syne:wght@600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #05100a;
+  --panel: #0c1d12;
+  --accent: #00ff66;
+  --text: #ffffff;
+  --muted: #9ca3af;
+}
+
+body {
+  @apply bg-dark text-white antialiased;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Syne", "DM Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Soft scrollbar for dark UI */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #05100a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a3d28;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00ff6688;
+}
